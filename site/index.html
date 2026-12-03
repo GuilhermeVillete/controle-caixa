@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de Caixa · Downloads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, de balcão de loja; direto como a página de instalador da NOVAXS.
+   IDEA: a prateleira de instaladores — cada peça é uma caixa na estante.
+   PICTURE: a grade de caixas é a imagem; ícones de traço simples.
+   COLOUR and TYPE: grafite #101418 e #1b2127, verde do app #12A37A, branco; Inter Tight leve no título.
+   LAYOUT: título central, grade 3x2, manual em duas colunas embaixo. */
+:root{color-scheme:dark;--bg:#101418;--tile:#1b2127;--tile2:#222a31;--ink:#eef2f4;--mut:#a3adb6;--verde:#12A37A;--borda:#2c353d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#1f3a33 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#16262f 0%,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{text-align:center;max-width:900px;margin:0 auto;padding-top:clamp(40px,7vw,88px)}
+.marca{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:14px;font-weight:500}
+.marca i{width:30px;height:30px;border-radius:8px;background:var(--verde);display:grid;place-items:center}
+h1{font-family:"Inter Tight",Inter,sans-serif;font-weight:300;font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:18px 0 12px;text-wrap:balance}
+.sub{color:var(--mut);font-size:17px;margin:0}
+</style>
+<header class="band topo">
+  <span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101418" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M7 7V4h10v3"/><path d="M3 12h18"/></svg></i>Controle de Caixa</span>
+  <h1>Controle de Caixa · Downloads</h1>
+  <p class="sub">Escolha abaixo a opção de acordo com o seu sistema.</p>
+</header>
+
+<style>
+.grade{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.caixa{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:220px;padding:28px 20px;border-radius:6px;background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--borda);text-decoration:none;text-align:center;transition:transform .15s,border-color .15s,background .15s}
+a.caixa:hover,a.caixa:focus-visible{transform:translateY(-3px);border-color:var(--verde);outline:none}
+.caixa svg{width:64px;height:64px}
+.caixa b{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;font-size:clamp(22px,2.4vw,27px);line-height:1.1}
+.caixa small{color:var(--mut);font-size:14px;max-width:30ch}
+.selo{position:absolute;top:12px;right:12px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#2a3a35;color:#9fe3c8}
+.selo.req{background:#2b2f36;color:#c9d1d8}
+.selo.breve{background:#3a2f22;color:#f1c48d}
+.caixa.off{opacity:.55;cursor:not-allowed}
+.caixa.principal{background:linear-gradient(180deg,#1d3a31,#16282a);border-color:#2f6b57}
+@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grade{grid-template-columns:minmax(0,1fr)}.caixa{min-height:170px}}
+</style>
+<main class="band" style="padding-top:12px">
+  <div class="grade" id="grade"></div>
+  <p id="aviso" style="max-width:1180px;margin:18px auto 0;color:var(--mut);font-size:14px;text-align:center"></p>
+</main>
+
+<style>
+.manual{max-width:1180px;margin:0 auto;background:#151a1f;border:1px solid var(--borda);border-radius:8px;padding:clamp(22px,3vw,36px)}
+.manual h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;font-size:32px;margin:0 0 6px}
+.manual>p{color:var(--mut);margin:0 0 22px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols h3{font-size:17px;margin:0 0 4px}
+.cols .q{color:var(--mut);font-size:14px;margin:0 0 12px}
+ol{margin:0;padding-left:22px}
+li{margin:0 0 10px}
+li code,p code{background:#232b32;padding:1px 6px;border-radius:4px;font-size:14px}
+.nota{margin-top:22px;padding:14px 16px;border-radius:6px;background:#1c2620;color:#cfe9dd;font-size:14px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer{color:#6f7a84;font-size:13px;text-align:center;padding:28px 16px 40px}
+</style>
+<section class="band" id="manual">
+  <div class="manual">
+    <h2>Manual de instalação</h2>
+    <p>Um computador da loja vira o <b>servidor</b>: é onde ficam estoque, vendas e usuários. Os outros computadores só abrem o <b>app</b> e se conectam a ele pela rede da loja.</p>
+    <div class="cols">
+      <div>
+        <h3>No computador que vai ser o servidor</h3>
+        <p class="q">Faça uma vez só. Precisa de internet para a instalação.</p>
+        <ol>
+          <li>Instale o <b>Node.js</b> (versão LTS) e o <b>PostgreSQL</b> (versão 18). No PostgreSQL, anote a senha do usuário <code>postgres</code> e deixe a porta 5432.</li>
+          <li>Baixe <b>Windows</b>, clique com o botão direito no <code>.zip</code> › <b>Extrair tudo</b>.</li>
+          <li>Dois cliques em <code>1 - Configurar (primeira vez).bat</code>: ele pede a senha do PostgreSQL, cria o banco e o primeiro Adm.</li>
+          <li>No dia a dia: dois cliques em <code>2 - Abrir Controle de Caixa.bat</code>. Ele liga o servidor e abre o app.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Nos outros computadores da loja</h3>
+        <p class="q">Só o app; os dados ficam no servidor.</p>
+        <ol>
+          <li>Baixe <b>Só o app</b> e extraia (pode ser num pen drive).</li>
+          <li>Abra <code>controle_caixa.exe</code>.</li>
+          <li>Embaixo do login, clique em <b>Servidor</b> e coloque o endereço que aparece na janela do servidor, ex.: <code>192.168.0.15:3000</code>.</li>
+          <li>Entre com seu e-mail e senha. Na primeira vez em cada computador chega um código de 6 dígitos no e-mail.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="nota">Se o Windows avisar que o programa é de um editor desconhecido, clique em <b>Mais informações › Executar assim mesmo</b>. Isso acontece com programas novos que ainda não têm certificado de assinatura.</p>
+  </div>
+</section>
+<footer>Controle de Caixa · estoque por lotes, vendas e caixa em tempo real</footer>
+
+<script>
+{
+  // Repositório no GitHub onde ficam o código e o .zip do Windows (ex.: "seu-usuario/controle-caixa").
+  // Vazio = os botões do Windows e do servidor aparecem como "em breve".
+  const REPO = '';
+
+  const ic = {
+    tela: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="10" width="52" height="34" rx="4" fill="#2f6b57"/><rect x="10" y="14" width="44" height="26" rx="2" fill="#12A37A"/><path d="M24 54h16M32 44v10" stroke="#9fe3c8" stroke-width="4" stroke-linecap="round"/></svg>',
+    hex: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6l22 13v26L32 58 10 45V19z" fill="#3f6f3a"/><path d="M32 13l16 9.5v19L32 51l-16-9.5v-19z" fill="#6cc24a"/><path d="M27 26v12a3 3 0 0 1-5 2M34 37c1 2 4 3 6 2s2-4 0-5l-4-1c-2-1-2-4 0-5s5 0 6 2" stroke="#1b2127" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    banco: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="14" rx="20" ry="7" fill="#7fa6d6"/><path d="M12 14v36c0 4 9 7 20 7s20-3 20-7V14" fill="#336791"/><ellipse cx="32" cy="14" rx="20" ry="7" fill="#7fa6d6"/><path d="M12 26c0 4 9 7 20 7s20-3 20-7M12 38c0 4 9 7 20 7s20-3 20-7" stroke="#7fa6d6" stroke-width="2.5"/></svg>',
+    cel: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="18" y="5" width="28" height="54" rx="6" fill="#4d6b3d"/><rect x="22" y="12" width="20" height="36" rx="2" fill="#8bc34a"/><circle cx="32" cy="53" r="2.5" fill="#cfe9b8"/></svg>',
+    servidor: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="10" width="44" height="16" rx="3" fill="#2f6b57"/><rect x="10" y="30" width="44" height="16" rx="3" fill="#12A37A"/><circle cx="18" cy="18" r="2.5" fill="#9fe3c8"/><circle cx="18" cy="38" r="2.5" fill="#101418"/><path d="M26 18h20M26 38h20" stroke="#9fe3c8" stroke-width="2.5" stroke-linecap="round"/><path d="M32 46v8M22 54h20" stroke="#9fe3c8" stroke-width="3" stroke-linecap="round"/></svg>',
+    livro: '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 14c8-3 16-3 24 2v36c-8-5-16-5-24-2z" fill="#5b7bbd"/><path d="M56 14c-8-3-16-3-24 2v36c8-5 16-5 24-2z" fill="#8fa9de"/><path d="M14 24c4-1 8-1 12 1M14 32c4-1 8-1 12 1M38 25c4-2 8-2 12-1M38 33c4-2 8-2 12-1" stroke="#e6edf9" stroke-width="2.2" stroke-linecap="round"/></svg>'
+  };
+
+  const itens = [
+    {nome: 'Node.js', texto: 'Necessário para o servidor rodar. Baixe a versão LTS e instale antes.', icone: ic.hex, selo: ['Pré-requisito', 'req'], link: 'https://nodejs.org/pt/download'},
+    {nome: 'PostgreSQL', texto: 'Banco de dados do servidor. Baixe a 18 para Windows x86-64 e anote a senha.', icone: ic.banco, selo: ['Pré-requisito', 'req'], link: 'https://www.enterprisedb.com/downloads/postgres-postgresql-downloads'},
+    {nome: 'Windows', texto: 'App + servidor: este computador vira o servidor da loja. Baixe, extraia e siga o LEIA-ME.', icone: ic.tela, selo: ['Programa', ''], principal: true,
+      link: REPO ? `https://github.com/${REPO}/releases/latest/download/ControleCaixa-Windows.zip` : ''},
+    {nome: 'Android', texto: 'Tela do vendedor no celular.', icone: ic.cel, selo: ['Em breve', 'breve'], link: ''},
+    {nome: 'Só o app', texto: 'Para os outros computadores da loja, que se ligam ao servidor pelo Wi-Fi.', icone: ic.servidor, selo: ['Caixas extras', 'req'],
+      link: REPO ? `https://github.com/${REPO}/releases/latest/download/ControleCaixa-App.zip` : ''},
+    {nome: 'Manual', texto: 'Passo a passo da instalação.', icone: ic.livro, link: '#manual', interno: true}
+  ];
+
+  document.getElementById('grade').innerHTML = itens.map(i => {
+    const s = i.link ? i.selo : ['Em breve', 'breve'];
+    const selo = s ? `<span class="selo ${s[1]}">${s[0]}</span>` : '';
+    const corpo = `${selo}${i.icone}<b>${i.nome}</b><small>${i.texto}</small>`;
+    if (!i.link) return `<div class="caixa off" aria-disabled="true">${corpo}</div>`;
+    const alvo = i.interno ? '' : ' target="_blank" rel="noopener"';
+    return `<a class="caixa${i.principal ? ' principal' : ''}" href="${i.link}"${alvo}>${corpo}</a>`;
+  }).join('');
+
+  if (!REPO) {
+    document.getElementById('aviso').textContent =
+      'Prévia: os botões Windows e Só o app ficam ativos quando os arquivos forem publicados no GitHub.';
+  }
+}
+</script>
+</body>
+</html>

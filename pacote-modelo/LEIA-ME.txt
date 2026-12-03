@@ -1,0 +1,28 @@
+﻿CONTROLE DE CAIXA - instalação neste computador
+================================================
+
+Este computador vai ser o SERVIDOR da loja: estoque, vendas e usuários ficam guardados aqui.
+
+ANTES (uma vez só)
+  1. Instale o Node.js (versão LTS):  https://nodejs.org/pt/download
+  2. Instale o PostgreSQL 18 (Windows x86-64):
+     https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
+     Na instalação, anote a senha do usuário "postgres". Porta: 5432.
+
+PRIMEIRA VEZ
+  3. Dois cliques em "1 - Configurar (primeira vez).bat"
+     Ele pergunta a senha do PostgreSQL, cria o banco, instala o que falta
+     e cria o primeiro Adm (dono da loja). Precisa de internet.
+
+TODO DIA
+  4. Dois cliques em "2 - Abrir Controle de Caixa.bat"
+     Ele liga o servidor (janela minimizada; não feche) e abre o app.
+
+OUTROS COMPUTADORES / CELULARES DA LOJA
+  - Copie só a pasta "app" e abra "controle_caixa.exe".
+  - Na tela de login, clique em "Servidor" e coloque o endereço
+    "Celular (Wi-Fi)" que aparece na janela do servidor (ex.: 192.168.0.15:3000).
+
+PROBLEMAS
+  - O Windows avisou "editor desconhecido": Mais informações > Executar assim mesmo.
+  - Começar do zero: servidor\limpar-dados-de-teste.bat (apaga produtos e vendas, mantém usuários).

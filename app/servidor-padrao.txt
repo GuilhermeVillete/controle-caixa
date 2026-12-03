@@ -1,0 +1,4 @@
+# Endereço do servidor que o app usa na primeira vez que abre.
+# Servidor no PC da loja: localhost:3000 (ou o IP do PC, ex.: 192.168.100.64:3000)
+# Servidor na nuvem (Render): ex.: controle-caixa.onrender.com
+localhost:3000

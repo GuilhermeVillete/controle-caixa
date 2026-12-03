@@ -1,0 +1,83 @@
+### Testes do servidor sem precisar do app.
+### No VS Code, instale a extensão "REST Client" (Huachao Mao) e clique em "Send Request" em cima de cada bloco.
+### Troque o e-mail/senha pelos do Adm que você criou no "npm run setup".
+
+@url = http://localhost:3000
+@email = seu-email-do-adm@gmail.com
+@senha = sua-senha-do-adm
+@aparelho = pc-teste-0001
+
+### 1. Servidor está vivo?
+GET {{url}}/saude
+
+### 2. Entrar (na 1ª vez neste "aparelho" chega um código no e-mail)
+POST {{url}}/auth/entrar
+Content-Type: application/json
+
+{ "email": "{{email}}", "senha": "{{senha}}", "dispositivoId": "{{aparelho}}", "dispositivoNome": "PC de teste" }
+
+### 3. Confirmar o aparelho com o código de 6 dígitos (troque 000000)
+# @name login
+POST {{url}}/auth/confirmar-dispositivo
+Content-Type: application/json
+
+{ "email": "{{email}}", "codigo": "000000", "dispositivoId": "{{aparelho}}", "dispositivoNome": "PC de teste" }
+
+### Daqui pra baixo usa o token do passo 3 (se o passo 2 já devolveu token, rode o 3 mesmo assim ou copie o token)
+@token = {{login.response.body.token}}
+
+### 4. Quem sou eu e minhas permissões
+GET {{url}}/auth/eu
+Authorization: Bearer {{token}}
+
+### 5. Estoque (lotes, custo, sugerido, status)
+GET {{url}}/produtos
+Authorization: Bearer {{token}}
+
+### 6. Buscar por ID
+GET {{url}}/produtos?busca=000004
+Authorization: Bearer {{token}}
+
+### 7. Entrada manual: cria um lote novo do produto 4 (custo R$ 312,99 -> sugerido R$ 375,59)
+POST {{url}}/entradas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "tipo": "manual", "fornecedorNome": "Teste", "itens": [ { "produtoId": 4, "quantidade": 2, "custoCentavos": 31299 } ] }
+
+### 8. Abrir o caixa (troco R$ 150,00)
+POST {{url}}/caixa/abrir
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "caixa": "Caixa 1", "trocoInicialCentavos": 15000 }
+
+### 9. Vender 2 controles: sai 1 do L1 (R$ 449,00) e 1 do L2 (R$ 469,90)
+### Para testar de novo, troque o clienteUuid (cada venda tem o seu).
+POST {{url}}/vendas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "clienteUuid": "3f1c2a9e-7b4d-4c1e-9a2f-6d8e5b7c0a11", "itens": [ { "produtoId": 4, "quantidade": 2 } ], "formaPagamento": "pix", "dispositivo": "PC de teste" }
+
+### 10. Histórico do produto 4 (entradas, vendas, preços)
+GET {{url}}/produtos/4/historico
+Authorization: Bearer {{token}}
+
+### 11. Alterar preço de venda de um lote (use o "id" do lote que aparece no passo 5)
+PATCH {{url}}/lotes/1/preco
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "vendaCentavos": 45990, "motivo": "teste de reajuste" }
+
+### 12. Caixa de hoje
+GET {{url}}/relatorios/hoje
+Authorization: Bearer {{token}}
+
+### 13. Fechar o caixa informando quanto tem na gaveta
+POST {{url}}/caixa/fechar
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "contadoCentavos": 15000 }
